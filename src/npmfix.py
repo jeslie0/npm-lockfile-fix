@@ -55,8 +55,13 @@ def loop_through_packages(
             # Get the package version from the lockfile
             version: str = package['version']
 
+            # npm accepts loose versions such as "v1.5.0", which a published
+            # package.json can contain. The registry URL needs "1.5.0". This
+            # strips the same prefixes as npm's semver.clean.
+            registry_version: str = version.strip().lstrip("=v")
+
             # Fetch the package metadata from the registry
-            response = session.get(f"{REGISTRY_URL + package_name}/{version}")
+            response = session.get(f"{REGISTRY_URL + package_name}/{registry_version}")
             if response.status_code == 200:
                 package_data: json = response.json()
                 # Get the dist field for the specific version
@@ -71,7 +76,7 @@ def loop_through_packages(
             else:
                 # Print a message indicating that the package could not be fetched
                 my_print(f"Could not fetch metadata for {package_key}@{version}.", use_cout)
-                my_print(f"foo {REGISTRY_URL + package_name}/{version}", use_cout)
+                my_print(f"foo {REGISTRY_URL + package_name}/{registry_version}", use_cout)
                 my_print(f"Status code: {response.status_code}.", use_cout)
 
 
