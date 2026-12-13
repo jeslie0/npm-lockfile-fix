@@ -43,5 +43,16 @@ class TestCases(unittest.TestCase):
 
         self.assertTrue(aix_fixed and arm_fixed)
 
+    def test04(self):
+        """Test that a package with a loose version like v1.5.0 has its data added."""
+        lockfile = get_lockfile_json("./test-files/04.package-lock.json", True)
+        loop_through_packages(lockfile['packages'], False, True)
+
+        package = lockfile['packages']["node_modules/eslint-plugin-no-relative-import-paths"]
+
+        self.assertIn('resolved', package)
+        self.assertIn('integrity', package)
+        self.assertEqual(package['version'], "v1.5.0")
+
 
 unittest.main()
