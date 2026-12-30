@@ -24,7 +24,7 @@
         }
       );
 
-      pyPkgs = system: nixpkgsFor.${system}.python312Packages;
+      pyPkgs = system: nixpkgsFor.${system}.python314Packages;
 
       packageName =
         with builtins;
@@ -86,7 +86,7 @@
         in
         {
           default = pkgs.mkShell {
-            packages = with pkgs.python312Packages; [
+            packages = with pkgs.python314Packages; [
               python-lsp-server
               rope
               pyflakes

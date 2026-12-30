@@ -6,6 +6,7 @@ _Previous tag added to incorrect commit. v0.1.3 is to fix this._
 
 ### Changed
 - Bump nixpkgs revision.
+- Use Python v3.14 by default.
 
 ## [0.1.2] - 2026-12-30
 

@@ -8,7 +8,7 @@ setup(
     description="A tool to add missing resolved and integrity fields to a npm package lockfile.",
     url="https://github.com/jeslie0/npm-lockfile-fix",
     packages=find_packages(),
-    python_requires='>=3.12',
+    python_requires='>=3.14',
     entry_points={
         'console_scripts': [
             'npm-lockfile-fix=src.__main__:main',
