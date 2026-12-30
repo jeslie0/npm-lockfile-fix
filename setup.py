@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="npm-lockfile-fix",
-    version="0.1.0",
+    version="0.1.2",
     author="James Leslie",
     author_email="jamesleslie@posteo.net",
     description="A tool to add missing resolved and integrity fields to a npm package lockfile.",
